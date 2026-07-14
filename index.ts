@@ -13,7 +13,7 @@ export * from './Editor/types';
 export { Editor };
 
 // Monaco
-import type * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import type * as monaco from 'monaco-editor';
 export type Monaco = typeof monaco;
 
 // Default themes

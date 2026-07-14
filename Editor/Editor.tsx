@@ -5,7 +5,7 @@ import loader from '@monaco-editor/loader';
 import useMount from '../hooks/useMount';
 import useUpdate from '../hooks/useUpdate';
 import usePrevious from '../hooks/usePrevious';
-import { type IDisposable, type editor } from 'monaco-editor';
+import { type IDisposable, type editor, type Uri } from 'monaco-editor';
 import { noop, getOrCreateModel } from '../utils';
 import { type EditorProps } from './types';
 import { type Monaco } from '..';
@@ -168,12 +168,12 @@ function Editor({
         overrideServices,
       );
 
-      saveViewState && editorRef.current.restoreViewState(viewStates.get(autoCreatedModelPath));
+      saveViewState && editorRef.current?.restoreViewState(viewStates.get(autoCreatedModelPath));
 
       monacoRef.current.editor.setTheme(theme);
 
       if (line !== undefined) {
-        editorRef.current.revealLine(line);
+        editorRef.current?.revealLine(line);
       }
 
       setIsEditorReady(true);
@@ -222,11 +222,11 @@ function Editor({
   // onValidate
   useEffect(() => {
     if (isEditorReady) {
-      const changeMarkersListener = monacoRef.current!.editor.onDidChangeMarkers((uris) => {
+      const changeMarkersListener = monacoRef.current!.editor.onDidChangeMarkers((uris: ReadonlyArray<Uri>) => {
         const editorUri = editorRef.current!.getModel()?.uri;
 
         if (editorUri) {
-          const currentEditorHasMarkerChanges = uris.find((uri) => uri.path === editorUri.path);
+          const currentEditorHasMarkerChanges = uris.find((uri: Uri) => uri.path === editorUri.path);
           if (currentEditorHasMarkerChanges) {
             const markers = monacoRef.current!.editor.getModelMarkers({
               resource: editorUri,
