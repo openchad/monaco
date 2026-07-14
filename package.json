@@ -56,7 +56,6 @@
     "vitest": "^3.2.4"
   },
   "dependencies": {
-    "@monaco-editor/loader": "^1.7.0",
-    "OpenBrowser": "file:.."
+    "@monaco-editor/loader": "^1.7.0"
   }
 }
